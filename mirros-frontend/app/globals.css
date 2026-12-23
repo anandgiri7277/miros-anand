@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Fonts */
+  --font-family-primary: "pf-marlet-display", Georgia, serif;
+  --font-family-secondary: var(--font-secondary), system-ui, -apple-system, sans-serif;
+
+  /* Surfaces */
+  --color-surface-neutral-page: #ffffff;
+  --color-surface-neutral-page-warm: #fafaf8;
+  --color-surface-neutral-input: #f1f1f2;
+  --color-surface-neutral-inverse: #1a1a1a;
+  --color-surface-action-primary: #969f8b;
+  --color-surface-action-primary-hover: #7f8974;
+  --color-surface-action-dark: #1a1a1a;
+  --color-surface-action-disabled: #e3e3e3;
+  --color-surface-brand-primary: #bf846f;
+  --color-surface-brand-primary-light: #d6a695;
+  --color-surface-brand-subtle: #eee7e4;
+  --color-surface-brand-terracotta: #b1694f;
+
+  /* Text */
+  --color-text-neutral-primary: #1a1a1a;
+  --color-text-neutral-secondary: #6d6e71;
+  --color-text-neutral-label: #5b5b5b;
+  --color-text-neutral-placeholder: #b0b0b0;
+  --color-text-neutral-disabled: #9e9e9e;
+  --color-text-neutral-inverse: #ffffff;
+  --color-text-neutral-inverse-secondary: #9e9790;
+  --color-text-action-on-primary: #ffffff;
+  --color-text-brand-accent: #a76c54;
+  --color-text-testimonial-author: #333333;
+  --color-text-cookie-body: #60605d;
+  --color-text-cookie-deny: #6e7d5b;
+
+  /* Borders */
+  --color-border-neutral-subtle: #e3e3e3;
+  --color-border-neutral-strong: #1a1a1a;
+  --color-border-neutral-disabled: #cccccc;
+  --color-border-neutral-inverse: #ffffff;
+  --color-border-neutral-inverse-subtle: #3a3530;
+  --color-border-action-primary: #969f8b;
+  --color-border-brand-on-subtle: #c8beb9;
+  --color-border-cookie-deny: #c5c9c0;
+
+  /* Icons */
+  --color-icon-neutral-strong: #1a1a1a;
+  --color-icon-neutral-default: #9e9e9e;
+  --color-icon-neutral-inverse: #ffffff;
+  --color-icon-neutral-inverse-secondary: #9e9790;
+  --color-icon-brand-accent: #bf846f;
+
+  /* Spacing scale */
+  --space-0: 0px;
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-72: 72px;
+  --space-120: 120px;
+  --space-160: 160px;
+
+  /* Radii & Border widths */
+  --radius-none: 0px;
+  --radius-full: 999px;
+  --border-width-default: 1px;
+  --border-width-outline-button: 1px;
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --border-width-outline-button: 2px;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-surface-neutral-page);
+  color: var(--color-text-neutral-primary);
+  font-family: var(--font-family-secondary);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Hide scrollbars on horizontal carousels while preserving scroll/keyboard access */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Press ticker continuous marquee (~125px/s over 2505px set = 20s) */
+@keyframes press-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-press-marquee {
+  animation: press-marquee 20s linear infinite;
+}
+
+.animate-press-marquee:hover,
+.animate-press-marquee:focus-within {
+  animation-play-state: paused;
+}
+
+/* More than a stay 5s linear pillar progress */
+@keyframes pillar-progress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-pillar-progress {
+  transform-origin: left center;
+  animation: pillar-progress 5s linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-press-marquee {
+    animation: none;
+  }
+  .animate-pillar-progress {
+    animation: none;
+    transform: scaleX(1);
+  }
+}

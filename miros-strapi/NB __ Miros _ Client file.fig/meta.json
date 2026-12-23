@@ -1,0 +1,15 @@
+{
+  "client_meta": {
+    "background_color": {
+      "r": 0.11764705926179886,
+      "g": 0.11764705926179886,
+      "b": 0.11764705926179886,
+      "a": 1
+    },
+    "thumbnail_size": { "width": 400, "height": 225 },
+    "render_coordinates": { "x": 0, "y": 0, "width": 1920, "height": 1080 }
+  },
+  "file_name": "NB <> Miros | Client file",
+  "developer_related_links": [],
+  "exported_at": "2026-12-07T10:35:14.014Z"
+}
